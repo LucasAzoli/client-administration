@@ -1,0 +1,35 @@
+<h1>Clientes</h1>
+
+<%= link_to 'Novo Cliente', new_client_path, class: 'btn btn-primary' %>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Endereço</th>
+      <th>Cidade</th>
+      <th>Estado</th>
+      <th>CEP</th>
+      <th>Telefone</th>
+      <th>CPF</th>
+      <th colspan="3">Ações</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @clients.each do |client| %>
+      <tr>
+        <td><%= client.name %></td>
+        <td><%= client.address %></td>
+        <td><%= client.city %></td>
+        <td><%= client.state %></td>
+        <td><%= client.formatted_cep %></td>
+        <td><%= client.formatted_phone %></td>
+        <td><%= client.formatted_cpf %></td>
+        <td><%= link_to 'Ver', client %></td>
+        <td><%= link_to 'Editar', edit_client_path(client) %></td>
+        <td><%= link_to 'Excluir', client, method: :delete, data: { confirm: 'Tem certeza?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

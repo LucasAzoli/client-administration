@@ -1,0 +1,39 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Nome:</strong>
+  <%= @client.name %>
+</p>
+
+<p>
+  <strong>Endereço:</strong>
+  <%= @client.address %>
+</p>
+
+<p>
+  <strong>Cidade:</strong>
+  <%= @client.city %>
+</p>
+
+<p>
+  <strong>Estado:</strong>
+  <%= @client.state %>
+</p>
+
+<p>
+  <strong>CEP:</strong>
+  <%= @client.formatted_cep %>
+</p>
+
+<p>
+  <strong>Telefone:</strong>
+  <%= @client.formatted_phone %>
+</p>
+
+<p>
+  <strong>CPF:</strong>
+  <%= @client.formatted_cpf %>
+</p>
+
+<%= link_to 'Editar', edit_client_path(@client) %> |
+<%= link_to 'Voltar', clients_path %>
