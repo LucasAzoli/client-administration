@@ -191,4 +191,79 @@ RSpec.describe ClientsController, type: :controller do
       expect(response).to redirect_to(clients_url)
     end
   end
+
+  describe 'GET #upload_csv' do
+    it 'returns a successful response' do
+      get :upload_csv
+      expect(response).to be_successful
+    end
+
+    it 'displays the CSV upload form' do
+      get :upload_csv
+      expect(response.body).to include('Upload CSV')
+    end
+  end
+
+  describe 'POST #import_csv' do
+    let(:csv_content) do
+      <<~CSV
+        name,address,city,state,cep,phone,cpf
+        João Silva,Rua das Flores 123,São Paulo,SP,01234567,11987654321,12345678901
+      CSV
+    end
+
+    let(:csv_file) do
+      file = Tempfile.new(['test', '.csv'])
+      file.write(csv_content)
+      file.rewind
+      file
+    end
+
+    after do
+      csv_file.close
+      csv_file.unlink
+    end
+
+    context 'with valid CSV file' do
+      it 'enqueues the CSV import job' do
+        expect {
+          post :import_csv, params: { csv_file: fixture_file_upload(csv_file.path, 'text/csv') }
+        }.to have_enqueued_job(CsvImportJob)
+      end
+
+      it 'redirects with success message' do
+        post :import_csv, params: { csv_file: fixture_file_upload(csv_file.path, 'text/csv') }
+        expect(response).to redirect_to(clients_path)
+        expect(flash[:notice]).to include('CSV import iniciado')
+      end
+    end
+
+    context 'without CSV file' do
+      it 'redirects with error message' do
+        post :import_csv
+        expect(response).to redirect_to(upload_csv_clients_path)
+        expect(flash[:alert]).to include('Por favor, selecione um arquivo CSV')
+      end
+    end
+
+    context 'with invalid file type' do
+      let(:text_file) do
+        file = Tempfile.new(['test', '.txt'])
+        file.write('This is not a CSV file')
+        file.rewind
+        file
+      end
+
+      after do
+        text_file.close
+        text_file.unlink
+      end
+
+      it 'redirects with error message' do
+        post :import_csv, params: { csv_file: fixture_file_upload(text_file.path, 'text/plain') }
+        expect(response).to redirect_to(upload_csv_clients_path)
+        expect(flash[:alert]).to include('Por favor, selecione um arquivo CSV válido')
+      end
+    end
+  end
 end

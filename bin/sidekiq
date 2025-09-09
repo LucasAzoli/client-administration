@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+# This file is used to start Sidekiq for background job processing
+
+require_relative '../config/environment'
+
+exec "bundle exec sidekiq"

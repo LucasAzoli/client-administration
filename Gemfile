@@ -28,6 +28,13 @@ gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
 
+# Background job processing
+gem "sidekiq"
+gem "redis"
+
+# CSV processing (required for Ruby 3.4+)
+gem "csv"
+
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
