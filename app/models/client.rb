@@ -30,7 +30,7 @@ class Client < ApplicationRecord
       'SE' => 'Sergipe',
       'TO' => 'Tocantins'
     }.freeze
-s
+
     STATE_NORMALIZATIONS = {
       'amapa' => 'AC',
       'amapá' => 'AC',
@@ -108,7 +108,7 @@ s
     private
   
     def normalize_data
-      self.name   = name.presence&.titleize&.strip
+      self.name   = normalize_name(name)
       self.address = address.presence&.squish
       self.city   = city.presence&.titleize&.strip
       self.cep    = cep.to_s.gsub(/\D/, '') if cep.present?
@@ -121,6 +121,30 @@ s
       end
     end
   
+    def normalize_name(name_input)
+      return nil if name_input.blank?
+      
+      cleaned_name = name_input.to_s.strip
+      
+      titles = [
+        /\b(sra\.?|senhora)\b/i,
+        /\b(sr\.?|senhor)\b/i,
+        /\b(dra\.?|doutora)\b/i,
+        /\b(dr\.?|doutor)\b/i,
+        /\b(srta\.?|senhorita)\b/i,
+        /\b(prof\.?|professor|professora)\b/i,
+        /\b(eng\.?|engenheiro|engenheira)\b/i
+      ]
+      
+      titles.each do |title_pattern|
+        cleaned_name = cleaned_name.gsub(title_pattern, '').strip
+      end
+      
+      cleaned_name = cleaned_name.gsub(/^\.+\s*/, '').gsub(/\s*\.+\s*/, ' ').squish
+      
+      cleaned_name.titleize
+    end
+
     def normalize_state(state_input)
       return nil if state_input.blank?
       
