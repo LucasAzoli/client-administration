@@ -2,6 +2,7 @@ require 'rails_helper'
 
 RSpec.describe ClientsController, type: :controller do
   render_views
+  before { sign_in }
   let(:valid_attributes) do
     {
       name: 'João Silva',
@@ -35,7 +36,7 @@ RSpec.describe ClientsController, type: :controller do
     it 'displays all clients' do
       client = create(:client)
       get :index
-      expect(response.body).to include(client.name)
+      expect(response.body).to include(ERB::Util.html_escape(client.name))
     end
   end
 
@@ -49,7 +50,7 @@ RSpec.describe ClientsController, type: :controller do
     it 'displays the requested client' do
       client = create(:client)
       get :show, params: { id: client.to_param }
-      expect(response.body).to include(client.name)
+      expect(response.body).to include(ERB::Util.html_escape(client.name))
     end
   end
 
