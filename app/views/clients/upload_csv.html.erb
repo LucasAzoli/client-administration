@@ -1,0 +1,35 @@
+<h1>Upload CSV de Clientes</h1>
+
+<%= form_with url: import_csv_clients_path, method: :post, multipart: true, local: true do |form| %>
+  <div class="field">
+    <%= form.label :csv_file, "Arquivo CSV" %>
+    <%= form.file_field :csv_file, accept: ".csv", required: true %>
+  </div>
+
+  <div class="field">
+    <p><strong>Formato esperado do CSV:</strong></p>
+    <p>O arquivo deve conter as seguintes colunas (na primeira linha):</p>
+    <ul>
+      <li><code>Nome</code> - Nome do cliente</li>
+      <li><code>Endereço</code> - Endereço</li>
+      <li><code>Cidade</code> - Cidade</li>
+      <li><code>Estado</code> - Estado</li>
+      <li><code>CEP</code> - CEP (com ou sem hífen)</li>
+      <li><code>Telefone</code> - Telefone (com ou sem formatação)</li>
+      <li><code>CPF</code> - CPF (será normalizado automaticamente)</li>
+    </ul>
+    <p><em>Também aceita headers em inglês: name, address, city, state, cep, phone, cpf</em></p>
+  </div>
+
+  <div class="actions">
+    <%= form.submit "Importar CSV", class: "btn btn-primary" %>
+    <%= link_to "Voltar", clients_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>
+
+<div class="mt-4">
+  <h3>Exemplo de arquivo CSV:</h3>
+  <pre><code>Nome,Endereço,Cidade,Estado,CEP,Telefone,CPF
+João Silva,Rua das Flores 123,São Paulo,SP,01234-567,(11) 98765-4321,12345678901
+Maria Santos,Avenida Paulista 1000,São Paulo,SP,01310-100,(11) 99988-8777,98765432109</code></pre>
+</div>

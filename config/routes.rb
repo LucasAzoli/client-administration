@@ -13,5 +13,10 @@ Rails.application.routes.draw do
   # root "posts#index"
   
   # Clients routes
-  resources :clients
+  resources :clients do
+    collection do
+      get :upload_csv
+      post :import_csv
+    end
+  end
 end

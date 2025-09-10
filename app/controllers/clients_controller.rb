@@ -38,6 +38,31 @@ class ClientsController < ApplicationController
     redirect_to clients_url, notice: 'Cliente foi removido com sucesso.'
   end
 
+  def upload_csv
+  end
+
+  def import_csv
+    if params[:csv_file].blank?
+      redirect_to upload_csv_clients_path, alert: 'Por favor, selecione um arquivo CSV.'
+      return
+    end
+
+    csv_file = params[:csv_file]
+    
+    unless csv_file.content_type == 'text/csv' || csv_file.original_filename.end_with?('.csv')
+      redirect_to upload_csv_clients_path, alert: 'Por favor, selecione um arquivo CSV válido.'
+      return
+    end
+
+    temp_file = Tempfile.new(['csv_import', '.csv'])
+    temp_file.write(csv_file.read.force_encoding('UTF-8'))
+    temp_file.close
+    
+    CsvImportJob.perform_later(temp_file.path)
+
+    redirect_to clients_path, notice: 'CSV import iniciado. Os clientes serão importados em segundo plano.'
+  end
+
   private
 
   def set_client
