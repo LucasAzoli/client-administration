@@ -1,35 +1,83 @@
-<h1>Upload CSV de Clientes</h1>
+<div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg mt-10">
+  <h1 class="text-2xl font-semibold text-center text-gray-800 mb-6">Upload CSV de Clientes</h1>
 
-<%= form_with url: import_csv_clients_path, method: :post, multipart: true, local: true do |form| %>
-  <div>
-    <%= form.label :csv_file, "Arquivo CSV" %>
-    <%= form.file_field :csv_file, accept: ".csv", required: true %>
-  </div>
+  <%= form_with url: import_csv_clients_path, method: :post, multipart: true, local: true, class: "space-y-6" do |form| %>
+    
+    <div id="drop-area"
+         class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-blue-500 transition">
+      <p class="text-gray-600 mb-2">Arraste e solte seu arquivo CSV aqui</p>
+      <p class="text-gray-400 text-sm mb-2">ou clique para selecionar</p>
+      <%= form.file_field :csv_file, accept: ".csv", required: true,
+          class: "hidden", id: "csv-upload" %>
+      <label for="csv-upload"
+             class="inline-block px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 cursor-pointer transition">
+        Escolher Arquivo
+      </label>
+      <p id="file-name" class="mt-3 text-sm text-gray-500"></p>
+    </div>
 
-  <div>
-    <p><strong>Formato esperado do CSV:</strong></p>
-    <p>O arquivo deve conter as seguintes colunas (na primeira linha):</p>
-    <ul>
-      <li><code>Nome</code> - Nome do cliente</li>
-      <li><code>Endereço</code> - Endereço</li>
-      <li><code>Cidade</code> - Cidade</li>
-      <li><code>Estado</code> - Estado</li>
-      <li><code>CEP</code> - CEP (com ou sem hífen)</li>
-      <li><code>Telefone</code> - Telefone (com ou sem formatação)</li>
-      <li><code>CPF</code> - CPF (será normalizado automaticamente)</li>
-    </ul>
-    <p><em>Também aceita headers em inglês: name, address, city, state, cep, phone, cpf</em></p>
-  </div>
+    <div class="bg-gray-50 p-4 rounded-lg text-gray-700 text-sm">
+      <p class="font-semibold mb-2">Formato esperado do CSV:</p>
+      <p>O arquivo deve conter as seguintes colunas (na primeira linha):</p>
+      <ul class="list-disc list-inside space-y-1 mt-2">
+        <li><code>Nome</code> - Nome do cliente</li>
+        <li><code>Endereço</code> - Endereço</li>
+        <li><code>Cidade</code> - Cidade</li>
+        <li><code>Estado</code> - Estado</li>
+        <li><code>CEP</code> - CEP (com ou sem hífen)</li>
+        <li><code>Telefone</code> - Telefone (com ou sem formatação)</li>
+        <li><code>CPF</code> - CPF (será normalizado automaticamente)</li>
+      </ul>
+      <p class="mt-2 italic text-gray-500">Também aceita headers em inglês: name, address, city, state, cep, phone, cpf</p>
+    </div>
 
-  <div>
-    <%= form.submit "Importar CSV"%>
-    <%= link_to "Voltar", clients_path %>
-  </div>
-<% end %>
+    <div class="flex justify-between">
+      <%= form.submit "Importar CSV",
+          class: "px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition" %>
+      <%= link_to "Voltar", clients_path,
+          class: "px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition" %>
+    </div>
+  <% end %>
 
-<div>
-  <h3>Exemplo de arquivo CSV:</h3>
-  <pre><code>Nome,Endereço,Cidade,Estado,CEP,Telefone,CPF
+  <div class="mt-8">
+    <h3 class="text-lg font-semibold text-gray-800 mb-2">Exemplo de arquivo CSV:</h3>
+    <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>
+Nome,Endereço,Cidade,Estado,CEP,Telefone,CPF
 João Silva,Rua das Flores 123,São Paulo,SP,01234-567,(11) 98765-4321,12345678901
-Maria Santos,Avenida Paulista 1000,São Paulo,SP,01310-100,(11) 99988-8777,98765432109</code></pre>
+Maria Santos,Avenida Paulista 1000,São Paulo,SP,01310-100,(11) 99988-8777,98765432109
+    </code></pre>
+  </div>
 </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const dropArea = document.getElementById("drop-area");
+    const fileInput = document.getElementById("csv-upload");
+    const fileNameDisplay = document.getElementById("file-name");
+
+    dropArea.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropArea.classList.add("border-blue-500", "bg-blue-50");
+    });
+
+    dropArea.addEventListener("dragleave", () => {
+      dropArea.classList.remove("border-blue-500", "bg-blue-50");
+    });
+
+    dropArea.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropArea.classList.remove("border-blue-500", "bg-blue-50");
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        fileInput.files = files;
+        fileNameDisplay.textContent = files[0].name;
+      }
+    });
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length > 0) {
+        fileNameDisplay.textContent = fileInput.files[0].name;
+      }
+    });
+  });
+</script>
