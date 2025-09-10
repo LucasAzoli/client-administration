@@ -3,12 +3,16 @@ module Authentication
 
   included do
     before_action :require_authentication
+    before_action :resume_session
     helper_method :authenticated?
   end
 
   class_methods do
     def allow_unauthenticated_access(**options)
       skip_before_action :require_authentication, **options
+      if options[:only] && options[:only].include?(:new)
+        skip_before_action :resume_session, only: [:new]
+      end
     end
   end
 
