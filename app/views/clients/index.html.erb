@@ -1,3 +1,6 @@
+<%= tag.div(flash[:alert], class: "p-3 mb-4 text-red-700 bg-red-100 rounded-lg") if flash[:alert] %>
+<%= tag.div(flash[:notice], class: "p-3 mb-4 text-green-700 bg-green-100 rounded-lg") if flash[:notice] %>
+
 <div class="w-full px-10">
   <h1 class="text-3xl font-bold text-gray-800 mb-6">Clientes</h1>
 
@@ -136,6 +139,3 @@
     </div>
   <% end %>
 </div>
-
-<%= tag.div(flash[:alert], class: "p-3 mb-4 text-red-700 bg-red-100 rounded-lg") if flash[:alert] %>
-<%= tag.div(flash[:notice], class: "p-3 mb-4 text-green-700 bg-green-100 rounded-lg") if flash[:notice] %>
