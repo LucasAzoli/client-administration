@@ -2,7 +2,31 @@ class ClientsController < ApplicationController
   before_action :set_client, only: [:show, :edit, :update, :destroy]
 
   def index
-    @clients = Client.all
+    search_query = params[:search].to_s.strip
+    sort_column = params[:sort] || 'name'
+    sort_direction = params[:direction] || 'asc'
+
+    allowed_sort_columns = %w[name state created_at]
+    sort_column = 'name' unless allowed_sort_columns.include?(sort_column)
+    
+    sort_direction = 'asc' unless %w[asc desc].include?(sort_direction)
+
+    @clients = Client.where("name ILIKE ? OR cpf ILIKE ? OR phone ILIKE ?", 
+                            "%#{search_query}%", "%#{search_query}%", "%#{search_query}%")
+    
+    @clients = @clients.order("#{sort_column} #{sort_direction}")
+    
+    @total_count = @clients.count
+    @per_page = per_page
+    @total_pages = (@total_count.to_f / @per_page).ceil
+    @current_page = page_no
+    @has_previous = @current_page > 1
+    @has_next = @current_page < @total_pages
+
+    @sort_column = sort_column
+    @sort_direction = sort_direction
+
+    @clients = @clients.then(&paginate)
   end
 
   def show
