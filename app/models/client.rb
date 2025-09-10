@@ -1,6 +1,77 @@
 class Client < ApplicationRecord
     before_validation :normalize_data
   
+    STATES = {
+      'AC' => 'Acre',
+      'AL' => 'Alagoas', 
+      'AP' => 'Amapá',
+      'AM' => 'Amazonas',
+      'BA' => 'Bahia',
+      'CE' => 'Ceará',
+      'DF' => 'Distrito Federal',
+      'ES' => 'Espírito Santo',
+      'GO' => 'Goiás',
+      'MA' => 'Maranhão',
+      'MT' => 'Mato Grosso',
+      'MS' => 'Mato Grosso do Sul',
+      'MG' => 'Minas Gerais',
+      'PA' => 'Pará',
+      'PB' => 'Paraíba',
+      'PR' => 'Paraná',
+      'PE' => 'Pernambuco',
+      'PI' => 'Piauí',
+      'RJ' => 'Rio de Janeiro',
+      'RN' => 'Rio Grande do Norte',
+      'RS' => 'Rio Grande do Sul',
+      'RO' => 'Rondônia',
+      'RR' => 'Roraima',
+      'SC' => 'Santa Catarina',
+      'SP' => 'São Paulo',
+      'SE' => 'Sergipe',
+      'TO' => 'Tocantins'
+    }.freeze
+s
+    STATE_NORMALIZATIONS = {
+      'amapa' => 'AC',
+      'amapá' => 'AC',
+      'ceara' => 'CE',
+      'ceará' => 'CE',
+      'espirito santo' => 'ES',
+      'espírito santo' => 'ES',
+      'goias' => 'GO',
+      'goiás' => 'GO',
+      'maranhao' => 'MA',
+      'maranhão' => 'MA',
+      'mato grosso do sul' => 'MS',
+      'minas gerais' => 'MG',
+      'para' => 'PA',
+      'pará' => 'PA',
+      'paraiba' => 'PB',
+      'paraíba' => 'PB',
+      'parana' => 'PR',
+      'paraná' => 'PR',
+      'pernambuco' => 'PE',
+      'piaui' => 'PI',
+      'piauí' => 'PI',
+      'rio de janeiro' => 'RJ',
+      'rio grande do norte' => 'RN',
+      'rio grande do sul' => 'RS',
+      'rondonia' => 'RO',
+      'rondônia' => 'RO',
+      'roraima' => 'RR',
+      'santa catarina' => 'SC',
+      'sao paulo' => 'SP',
+      'são paulo' => 'SP',
+      'sergipe' => 'SE',
+      'tocantins' => 'TO',
+      'acre' => 'AC',
+      'alagoas' => 'AL',
+      'amazonas' => 'AM',
+      'bahia' => 'BA',
+      'distrito federal' => 'DF',
+      'mato grosso' => 'MT'
+    }.freeze
+  
     validates :name, :address, :city, :state, :cep, :phone, :cpf, presence: true
   
     validates :cpf, uniqueness: { case_sensitive: false },
@@ -9,6 +80,8 @@ class Client < ApplicationRecord
     validates :phone, format: { with: /\A\d{11}\z/, message: 'inválido' }
   
     validates :cep, format: { with: /\A\d{8}\z/, message: 'inválido' }
+    
+    validates :state, inclusion: { in: STATES.keys, message: 'inválido' }
   
     def formatted_phone
       "(#{phone[0..1]}) #{phone[2..6]}-#{phone[7..10]}"
@@ -22,6 +95,14 @@ class Client < ApplicationRecord
       cep.gsub(/(\d{5})(\d{3})/, '\1-\2')
     end
 
+    def state_name
+      STATES[state]
+    end
+
+    def self.state_options
+      STATES.map { |key, value| [value, key] }
+    end
+
     after_commit :broadcast_dashboard_stats, on: [:create, :update, :destroy]
   
     private
@@ -30,20 +111,57 @@ class Client < ApplicationRecord
       self.name   = name.presence&.titleize&.strip
       self.address = address.presence&.squish
       self.city   = city.presence&.titleize&.strip
-      self.state  = state.presence&.upcase
       self.cep    = cep.to_s.gsub(/\D/, '') if cep.present?
       self.phone  = normalize_phone(phone)
       self.cpf    = cpf.to_s.gsub(/\D/, '') if cpf.present?
+      
+      if state.present?
+        normalized_state = normalize_state(state)
+        self.state = normalized_state if normalized_state
+      end
     end
   
+    def normalize_state(state_input)
+      return nil if state_input.blank?
+      
+      cleaned_state = state_input.to_s.strip.downcase
+      
+      cleaned_state = cleaned_state.gsub(/[áàâãä]/, 'a')
+                                   .gsub(/[éèêë]/, 'e')
+                                   .gsub(/[íìîï]/, 'i')
+                                   .gsub(/[óòôõö]/, 'o')
+                                   .gsub(/[úùûü]/, 'u')
+                                   .gsub(/[ç]/, 'c')
+      
+      if cleaned_state.length == 2
+        sigla = cleaned_state.upcase
+        return sigla if STATES.key?(sigla)
+      end
+      
+      normalized_sigla = STATE_NORMALIZATIONS[cleaned_state]
+      return normalized_sigla if normalized_sigla
+      
+      STATES.each do |sigla, nome|
+        nome_sem_acentos = nome.downcase.gsub(/[áàâãä]/, 'a')
+                                      .gsub(/[éèêë]/, 'e')
+                                      .gsub(/[íìîï]/, 'i')
+                                      .gsub(/[óòôõö]/, 'o')
+                                      .gsub(/[úùûü]/, 'u')
+                                      .gsub(/[ç]/, 'c')
+        return sigla if nome_sem_acentos == cleaned_state
+      end
+      
+      nil
+    end
+
     def normalize_phone(phone)
       digits = phone.to_s.gsub(/\D/, '')
       return if digits.blank?
-  
+
       if digits.length == 10
         digits = digits[0..1] + "9" + digits[2..-1]
       end
-  
+
       digits
     end
 

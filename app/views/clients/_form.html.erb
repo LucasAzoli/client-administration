@@ -28,7 +28,7 @@
 
   <div class="field">
     <%= form.label :state, "Estado" %>
-    <%= form.text_field :state %>
+    <%= form.select :state, Client.state_options, { prompt: "Selecione um estado" }, { class: "form-control" } %>
   </div>
 
   <div class="field">
