@@ -1,15 +1,15 @@
 <%= tag.div(flash[:alert], class: "p-3 mb-4 text-red-700 bg-red-100 rounded-lg") if flash[:alert] %>
 <%= tag.div(flash[:notice], class: "p-3 mb-4 text-green-700 bg-green-100 rounded-lg") if flash[:notice] %>
 
-<div class="w-full px-10">
-  <h1 class="text-3xl font-bold text-gray-800 mb-6">Clientes</h1>
+<div class="w-full px-10 py-6">
+  <h1 class="text-3xl font-bold text-gray-800 mb-3">Clientes</h1>
 
-  <div class="flex items-center space-x-4 mb-6">
+  <div class="flex items-center space-x-4 mb-3">
     <%= link_to 'Novo Cliente', new_client_path, class: "px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition" %>
     <%= link_to 'Upload CSV', upload_csv_clients_path, class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition" %>
   </div>
 
-  <%= form_with url: clients_path, method: :get, class: "flex space-x-2 mb-6" do |f| %>
+  <%= form_with url: clients_path, method: :get, class: "flex space-x-2 mb-3" do |f| %>
     <%= f.text_field :search, placeholder: 'Buscar por nome, CPF ou telefone',
           class: "flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" %>
     <%= f.submit 'Buscar', class: "px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition" %>
