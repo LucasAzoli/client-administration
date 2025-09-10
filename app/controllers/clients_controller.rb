@@ -3,7 +3,7 @@ class ClientsController < ApplicationController
 
   def index
     search_query = params[:search].to_s.strip
-    sort_column = params[:sort] || 'name'
+    sort_column = params[:sort] || 'created_at'
     sort_direction = params[:direction] || 'asc'
 
     allowed_sort_columns = %w[name state created_at]
