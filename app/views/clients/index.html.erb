@@ -1,143 +1,141 @@
-<h1>Clientes</h1>
+<div class="w-full px-10">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">Clientes</h1>
 
-<div>
-  <%= link_to 'Novo Cliente', new_client_path %>
-  <%= link_to 'Upload CSV', upload_csv_clients_path %>
-</div>
+  <div class="flex items-center space-x-4 mb-6">
+    <%= link_to 'Novo Cliente', new_client_path, class: "px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition" %>
+    <%= link_to 'Upload CSV', upload_csv_clients_path, class: "px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition" %>
+  </div>
 
-<%= form_with url: clients_path, method: :get do |f| %>
-  <%= f.text_field :search, placeholder: 'Buscar por nome, CPF ou telefone' %>
-  <%= f.submit 'Buscar' %>
-<% end %>
+  <%= form_with url: clients_path, method: :get, class: "flex space-x-2 mb-6" do |f| %>
+    <%= f.text_field :search, placeholder: 'Buscar por nome, CPF ou telefone',
+          class: "flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    <%= f.submit 'Buscar', class: "px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition" %>
+  <% end %>
 
-<table>
-  <thead>
-    <tr>
-      <th>
-        <%= link_to clients_path(sort: 'name', direction: (@sort_column == 'name' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]) do %>
-          Nome
-          <% if @sort_column == 'name' %>
-            <span>
-              <%= @sort_direction == 'asc' ? '↑' : '↓' %>
-            </span>
-          <% end %>
+  <div class="overflow-x-auto bg-white shadow rounded-lg">
+    <table class="min-w-full text-left text-gray-700">
+      <thead class="bg-gray-100 text-gray-800 uppercase text-sm font-semibold">
+        <tr>
+          <th class="px-4 py-3">
+            <%= link_to clients_path(sort: 'name', direction: (@sort_column == 'name' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]),
+                        class: "flex items-center space-x-1 hover:text-blue-500 transition" do %>
+              <span>Nome</span>
+              <% if @sort_column == 'name' %>
+                <span><%= @sort_direction == 'asc' ? '↑' : '↓' %></span>
+              <% end %>
+            <% end %>
+          </th>
+          <th class="px-4 py-3">Endereço</th>
+          <th class="px-4 py-3">Cidade</th>
+          <th class="px-4 py-3">
+            <%= link_to clients_path(sort: 'state', direction: (@sort_column == 'state' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]),
+                        class: "flex items-center space-x-1 hover:text-blue-500 transition" do %>
+              <span>Estado</span>
+              <% if @sort_column == 'state' %>
+                <span><%= @sort_direction == 'asc' ? '↑' : '↓' %></span>
+              <% end %>
+            <% end %>
+          </th>
+          <th class="px-4 py-3">CEP</th>
+          <th class="px-4 py-3">Telefone</th>
+          <th class="px-4 py-3">CPF</th>
+          <th class="px-4 py-3">
+            <%= link_to clients_path(sort: 'created_at', direction: (@sort_column == 'created_at' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]),
+                        class: "flex items-center space-x-1 hover:text-blue-500 transition" do %>
+              <span>Data de Cadastro</span>
+              <% if @sort_column == 'created_at' %>
+                <span><%= @sort_direction == 'asc' ? '↑' : '↓' %></span>
+              <% end %>
+            <% end %>
+          </th>
+          <th class="px-4 py-3 text-center" colspan="3">Ações</th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y divide-gray-200">
+        <% @clients.each do |client| %>
+          <tr class="hover:bg-gray-50 transition">
+            <td class="px-4 py-3"><%= client.name %></td>
+            <td class="px-4 py-3"><%= client.address %></td>
+            <td class="px-4 py-3"><%= client.city %></td>
+            <td class="px-4 py-3"><%= client.state %></td>
+            <td class="px-4 py-3"><%= client.formatted_cep %></td>
+            <td class="px-4 py-3"><%= client.formatted_phone %></td>
+            <td class="px-4 py-3"><%= client.formatted_cpf %></td>
+            <td class="px-4 py-3"><%= client.created_at.strftime('%d/%m/%Y') %></td>
+            <td class="px-4 py-3">
+              <%= link_to 'Ver', client, class: "text-blue-500 hover:underline" %>
+            </td>
+            <td class="px-4 py-3">
+              <%= link_to 'Editar', edit_client_path(client), class: "text-yellow-500 hover:underline" %>
+            </td>
+            <td class="px-4 py-3">
+              <%= link_to 'Excluir', client, data: { turbo_method: :delete, turbo_confirm: 'Tem certeza?' }, class: "text-red-500 hover:underline" %>
+            </td>
+          </tr>
         <% end %>
-      </th>
-      <th>Endereço</th>
-      <th>Cidade</th>
-      <th>
-        <%= link_to clients_path(sort: 'state', direction: (@sort_column == 'state' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]) do %>
-          Estado
-          <% if @sort_column == 'state' %>
-            <span>
-              <%= @sort_direction == 'asc' ? '↑' : '↓' %>
-            </span>
-          <% end %>
-        <% end %>
-      </th>
-      <th>CEP</th>
-      <th>Telefone</th>
-      <th>CPF</th>
-      <th>
-        <%= link_to clients_path(sort: 'created_at', direction: (@sort_column == 'created_at' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]) do %>
-          Data de Cadastro
-          <% if @sort_column == 'created_at' %>
-            <span>
-              <%= @sort_direction == 'asc' ? '↑' : '↓' %>
-            </span>
-          <% end %>
-        <% end %>
-      </th>
-      <th colspan="3">Ações</th>
-    </tr>
-  </thead>
+      </tbody>
+    </table>
+  </div>
 
-  <tbody>
-    <% @clients.each do |client| %>
-      <tr>
-        <td><%= client.name %></td>
-        <td><%= client.address %></td>
-        <td><%= client.city %></td>
-        <td><%= client.state %></td>
-        <td><%= client.formatted_cep %></td>
-        <td><%= client.formatted_phone %></td>
-        <td><%= client.formatted_cpf %></td>
-        <td><%= client.created_at.strftime('%d/%m/%Y') %></td>
-        <td><%= link_to 'Ver', client %></td>
-        <td><%= link_to 'Editar', edit_client_path(client) %></td>
-        <td>
-          <%= link_to 'Excluir', client, data: { turbo_method: :delete, turbo_confirm: 'Tem certeza?' } %>
-        </td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+  <% if @total_pages > 1 %>
+    <div class="mt-6 flex flex-col items-center">
+      <div class="text-sm text-gray-600 mb-3">
+        Mostrando <%= (@current_page - 1) * @per_page + 1 %> a <%= [@current_page * @per_page, @total_count].min %> de <%= @total_count %> clientes
+      </div>
 
-<% if @total_pages > 1 %>
-  <div>
-    <div>
-      <span>Mostrando <%= (@current_page - 1) * @per_page + 1 %> a <%= [@current_page * @per_page, @total_count].min %> de <%= @total_count %> clientes</span>
-    </div>
-    
-    <nav aria-label="Navegação de páginas">
-      <ul>
-        <% if @has_previous %>
-          <li>
-            <%= link_to "Anterior", clients_path(page: @current_page - 1, search: params[:search], sort: @sort_column, direction: @sort_direction) %>
-          </li>
-        <% else %>
-          <li>
-            <span>Anterior</span>
-          </li>
-        <% end %>
-
-        <% start_page = [@current_page - 2, 1].max %>
-        <% end_page = [@current_page + 2, @total_pages].min %>
-        
-        <% if start_page > 1 %>
-          <li>
-            <%= link_to "1", clients_path(page: 1, search: params[:search], sort: @sort_column, direction: @sort_direction) %>
-          </li>
-          <% if start_page > 2 %>
+      <nav aria-label="Navegação de páginas">
+        <ul class="flex items-center space-x-2">
+          <% if @has_previous %>
             <li>
-              <span>...</span>
-            </li>
-          <% end %>
-        <% end %>
-
-        <% (start_page..end_page).each do |page| %>
-          <% if page == @current_page %>
-            <li>
-              <span><%= page %></span>
+              <%= link_to "Anterior", clients_path(page: @current_page - 1, search: params[:search], sort: @sort_column, direction: @sort_direction),
+                          class: "px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 transition" %>
             </li>
           <% else %>
-            <li>
-              <%= link_to page, clients_path(page: page, search: params[:search], sort: @sort_column, direction: @sort_direction) %>
-            </li>
+            <li><span class="px-3 py-1 text-gray-400 border border-gray-200 rounded">Anterior</span></li>
           <% end %>
-        <% end %>
 
-        <% if end_page < @total_pages %>
-          <% if end_page < @total_pages - 1 %>
-            <li>
-              <span>...</span>
-            </li>
+          <% start_page = [@current_page - 2, 1].max %>
+          <% end_page = [@current_page + 2, @total_pages].min %>
+
+          <% if start_page > 1 %>
+            <li><%= link_to "1", clients_path(page: 1, search: params[:search], sort: @sort_column, direction: @sort_direction),
+                            class: "px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 transition" %></li>
+            <% if start_page > 2 %>
+              <li><span class="px-3 py-1">...</span></li>
+            <% end %>
           <% end %>
-          <li>
-            <%= link_to @total_pages, clients_path(page: @total_pages, search: params[:search], sort: @sort_column, direction: @sort_direction) %>
-          </li>
-        <% end %>
 
-        <% if @has_next %>
-          <li>
-            <%= link_to "Próximo", clients_path(page: @current_page + 1, search: params[:search], sort: @sort_column, direction: @sort_direction) %>
-          </li>
-        <% else %>
-          <li>
-            <span>Próximo</span>
-          </li>
-        <% end %>
-      </ul>
-    </nav>
-  </div>
-<% end %>
+          <% (start_page..end_page).each do |page| %>
+            <% if page == @current_page %>
+              <li><span class="px-3 py-1 bg-blue-500 text-white rounded"><%= page %></span></li>
+            <% else %>
+              <li><%= link_to page, clients_path(page: page, search: params[:search], sort: @sort_column, direction: @sort_direction),
+                              class: "px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 transition" %></li>
+            <% end %>
+          <% end %>
+
+          <% if end_page < @total_pages %>
+            <% if end_page < @total_pages - 1 %>
+              <li><span class="px-3 py-1">...</span></li>
+            <% end %>
+            <li><%= link_to @total_pages, clients_path(page: @total_pages, search: params[:search], sort: @sort_column, direction: @sort_direction),
+                            class: "px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 transition" %></li>
+          <% end %>
+
+          <% if @has_next %>
+            <li>
+              <%= link_to "Próximo", clients_path(page: @current_page + 1, search: params[:search], sort: @sort_column, direction: @sort_direction),
+                          class: "px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 transition" %>
+            </li>
+          <% else %>
+            <li><span class="px-3 py-1 text-gray-400 border border-gray-200 rounded">Próximo</span></li>
+          <% end %>
+        </ul>
+      </nav>
+    </div>
+  <% end %>
+</div>
+
+<%= tag.div(flash[:alert], class: "p-3 mb-4 text-red-700 bg-red-100 rounded-lg") if flash[:alert] %>
+<%= tag.div(flash[:notice], class: "p-3 mb-4 text-green-700 bg-green-100 rounded-lg") if flash[:notice] %>
