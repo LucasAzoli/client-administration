@@ -1,52 +1,62 @@
-<%= form_with(model: client, local: true) do |form| %>
-  <% if client.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(client.errors.count, "erro") %> impediram este cliente de ser salvo:</h2>
+<div class="max-w-lg mx-auto bg-white p-8 rounded-xl shadow-lg mt-10">
+  <h2 class="text-2xl font-semibold text-center text-gray-800 mb-6">
+    <%= client.new_record? ? "Novo Cliente" : "Editar Cliente" %>
+  </h2>
 
-      <ul>
-        <% client.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
+  <%= form_with(model: client, local: true, class: "space-y-6") do |form| %>
+    
+    <% if client.errors.any? %>
+      <div class="mb-6 p-4 bg-red-100 text-red-700 rounded-lg">
+        <h3 class="font-semibold mb-2">
+          <%= pluralize(client.errors.count, "erro") %> impediram este cliente de ser salvo:
+        </h3>
+        <ul class="list-disc list-inside text-sm">
+          <% client.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :name, "Nome", class: "block text-gray-700 font-medium mb-1" %>
+      <%= form.text_field :name, class: "w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :address, "Endereço", class: "block text-gray-700 font-medium mb-1" %>
+      <%= form.text_field :address, class: "w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :city, "Cidade", class: "block text-gray-700 font-medium mb-1" %>
+      <%= form.text_field :city, class: "w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :state, "Estado", class: "block text-gray-700 font-medium mb-1" %>
+      <%= form.select :state, Client.state_options, { prompt: "Selecione um estado" }, 
+          class: "w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white" %>
+    </div>
+
+    <div>
+      <%= form.label :cep, "CEP", class: "block text-gray-700 font-medium mb-1" %>
+      <%= form.text_field :cep, class: "w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :phone, "Telefone", class: "block text-gray-700 font-medium mb-1" %>
+      <%= form.text_field :phone, class: "w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :cpf, "CPF", class: "block text-gray-700 font-medium mb-1" %>
+      <%= form.text_field :cpf, class: "w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.submit (client.new_record? ? "Criar Cliente" : "Atualizar Cliente"),
+          class: "w-full py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" %>
     </div>
   <% end %>
-
-  <div>
-    <%= form.label :name, "Nome" %>
-    <%= form.text_field :name %>
-  </div>
-
-  <div>
-    <%= form.label :address, "Endereço" %>
-    <%= form.text_field :address %>
-  </div>
-
-  <div>
-    <%= form.label :city, "Cidade" %>
-    <%= form.text_field :city %>
-  </div>
-
-  <div>
-    <%= form.label :state, "Estado" %>
-    <%= form.select :state, Client.state_options, { prompt: "Selecione um estado" } %>
-  </div>
-
-  <div>
-    <%= form.label :cep, "CEP" %>
-    <%= form.text_field :cep %>
-  </div>
-
-  <div>
-    <%= form.label :phone, "Telefone" %>
-    <%= form.text_field :phone %>
-  </div>
-
-  <div>
-    <%= form.label :cpf, "CPF" %>
-    <%= form.text_field :cpf %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
-<% end %>
+</div>
