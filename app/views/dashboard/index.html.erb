@@ -1,0 +1,12 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Clients public dashboard</h1>
+    <p class="sub">Live statistics — no personal data is shown</p>
+  </header>
+
+  <main>
+    <div id="clients_stats">
+      <%= render partial: "dashboard/stats", locals: { total: @stats[:total], duplicate_clients_count: @stats[:duplicate_clients_count], by_state: @stats[:by_state] } %>
+    </div>
+  </main>
+</div>

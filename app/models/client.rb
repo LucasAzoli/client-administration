@@ -21,6 +21,8 @@ class Client < ApplicationRecord
     def formatted_cep
       cep.gsub(/(\d{5})(\d{3})/, '\1-\2')
     end
+
+    after_commit :broadcast_dashboard_stats, on: [:create, :update, :destroy]
   
     private
   
@@ -43,5 +45,34 @@ class Client < ApplicationRecord
       end
   
       digits
+    end
+
+    def broadcast_dashboard_stats
+      total = Client.count
+      duplicate_phones = Client.group(:phone)
+                               .having("COUNT(*) > 1")
+                               .pluck(:phone)
+      duplicate_clients_count = if duplicate_phones.empty?
+                                  0
+                                else
+                                  Client.where(phone: duplicate_phones).count
+                                end
+      by_state = Client.group(:state).order("count_all DESC").count
+  
+      html = ApplicationController.render(
+        partial: "dashboard/stats",
+        locals: {
+          total: total,
+          duplicate_clients_count: duplicate_clients_count,
+          by_state: by_state
+        }
+      )
+  
+      ActionCable.server.broadcast("clients_dashboard", {
+        html: html,
+        updated_at: Time.current.to_s
+      })
+    rescue => e
+      Rails.logger.error("Failed to broadcast dashboard stats via ActionCable: #{e.class} #{e.message}")
     end
 end  

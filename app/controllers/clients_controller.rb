@@ -19,6 +19,10 @@ class ClientsController < ApplicationController
     @client = Client.new(client_params)
 
     if @client.save
+      ActionCable.server.broadcast(
+        "clients_dashboard",
+        { html: ApplicationController.render(partial: "clients/client", locals: { client: @client }) }
+      )
       redirect_to @client, notice: 'Cliente foi criado com sucesso.'
     else
       render :new, status: :unprocessable_entity
