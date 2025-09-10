@@ -1,38 +1,40 @@
-<div aria-live="polite">
-  <div role="status" aria-label="Total clients">
-    <div>Total registered clients</div>
-    <div><%= total %></div>
-    <div>Updated: <%= Time.current.strftime("%Y-%m-%d %H:%M:%S %Z") %></div>
-  </div>
+<div class="flex flex-col gap-6">
+  <div class="flex flex-row gap-4 w-full">
+    <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col w-1/2">
+      <div class="text-lg font-semibold text-gray-700">Total Registered Clients</div>
+      <div class="text-2xl font-bold text-blue-500 mt-2"><%= total %></div>
+      <div class="text-sm text-gray-500 mt-2">Updated: <%= Time.current.strftime("%Y-%m-%d %H:%M:%S %Z") %></div>
+    </div>
 
-  <div role="status" aria-label="Duplicate phone numbers">
-    <div>Clients with duplicate phone numbers</div>
-    <div><%= duplicate_clients_count %></div>
-    <div>Only counts clients whose phone appears more than once</div>
+    <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col w-1/2">
+      <div class="text-lg font-semibold text-gray-700">Clients with Duplicate Phone Numbers</div>
+      <div class="text-2xl font-bold text-blue-500 mt-2"><%= duplicate_clients_count %></div>
+      <div class="text-sm text-gray-500 mt-2">Only counts clients whose phone appears more than once</div>
+    </div>
   </div>
-
-  <div style="grid-column: 1 / -1;">
-    <div>Clients by state</div>
+  
+  <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col">
+    <div class="text-lg font-semibold text-gray-700">Clients by State</div>
 
     <% if by_state.present? %>
-      <table role="table" aria-label="Clients by state">
+      <table role="table" aria-label="Clients by state" class="w-full text-left mt-4">
         <thead>
           <tr>
-            <th>State</th>
-            <th>Count</th>
+            <th class="py-2 px-4 border-b font-semibold text-gray-600">State</th>
+            <th class="py-2 px-4 border-b font-semibold text-gray-600">Count</th>
           </tr>
         </thead>
         <tbody>
           <% by_state.each do |state, count| %>
             <tr>
-              <td><%= state.presence || '—' %></td>
-              <td><%= count %></td>
+              <td class="py-2 px-4 border-b"><%= state.presence || '—' %></td>
+              <td class="py-2 px-4 border-b"><%= count %></td>
             </tr>
           <% end %>
         </tbody>
       </table>
     <% else %>
-      <div>No state data available yet.</div>
+      <div class="mt-4 text-gray-500">No state data available yet.</div>
     <% end %>
   </div>
 </div>

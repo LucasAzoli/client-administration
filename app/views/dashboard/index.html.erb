@@ -1,12 +1,24 @@
-<div>
-  <header>
-    <h1>Clients public dashboard</h1>
-    <p>Live statistics — no personal data is shown</p>
-  </header>
+<div class="bg-gray-50 min-h-screen p-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="w-full mx-auto flex justify-between">
+      <header class="mb-8">
+        <h1 class="text-3xl font-semibold text-blue-500">Clients Public Dashboard</h1>
+        <p class="text-gray-800 mt-2">Live statistics</p>
+      </header>
 
-  <main>
-    <div id="clients_stats">
-      <%= render partial: "dashboard/stats", locals: { total: @stats[:total], duplicate_clients_count: @stats[:duplicate_clients_count], by_state: @stats[:by_state] } %>
+      <div class="text-center mt-6 ">
+        <%= link_to "Login", new_session_path, class: "p-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      </div>
     </div>
-  </main>
+
+    <main>
+      <div id="clients_stats">
+        <%= render partial: "dashboard/stats", locals: { 
+              total: @stats[:total], 
+              duplicate_clients_count: @stats[:duplicate_clients_count], 
+              by_state: @stats[:by_state] 
+            } %>
+      </div>
+    </main>
+  </div>
 </div>
