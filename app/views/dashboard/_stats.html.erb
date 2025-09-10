@@ -1,21 +1,21 @@
-<div class="stats-grid" aria-live="polite">
-  <div class="card" role="status" aria-label="Total clients">
-    <div class="label">Total registered clients</div>
-    <div class="value"><%= total %></div>
-    <div class="small-muted">Updated: <%= Time.current.strftime("%Y-%m-%d %H:%M:%S %Z") %></div>
+<div aria-live="polite">
+  <div role="status" aria-label="Total clients">
+    <div>Total registered clients</div>
+    <div><%= total %></div>
+    <div>Updated: <%= Time.current.strftime("%Y-%m-%d %H:%M:%S %Z") %></div>
   </div>
 
-  <div class="card" role="status" aria-label="Duplicate phone numbers">
-    <div class="label">Clients with duplicate phone numbers</div>
-    <div class="value"><%= duplicate_clients_count %></div>
-    <div class="small-muted">Only counts clients whose phone appears more than once</div>
+  <div role="status" aria-label="Duplicate phone numbers">
+    <div>Clients with duplicate phone numbers</div>
+    <div><%= duplicate_clients_count %></div>
+    <div>Only counts clients whose phone appears more than once</div>
   </div>
 
-  <div class="card" style="grid-column: 1 / -1;">
-    <div class="label">Clients by state</div>
+  <div style="grid-column: 1 / -1;">
+    <div>Clients by state</div>
 
     <% if by_state.present? %>
-      <table class="state-table" role="table" aria-label="Clients by state">
+      <table role="table" aria-label="Clients by state">
         <thead>
           <tr>
             <th>State</th>
@@ -25,14 +25,14 @@
         <tbody>
           <% by_state.each do |state, count| %>
             <tr>
-              <td class="state-code"><%= state.presence || '—' %></td>
-              <td class="state-count"><%= count %></td>
+              <td><%= state.presence || '—' %></td>
+              <td><%= count %></td>
             </tr>
           <% end %>
         </tbody>
       </table>
     <% else %>
-      <div class="small-muted">No state data available yet.</div>
+      <div>No state data available yet.</div>
     <% end %>
   </div>
 </div>

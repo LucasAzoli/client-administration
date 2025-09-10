@@ -1,23 +1,23 @@
 <h1>Clientes</h1>
 
-<div class="mb-3">
-  <%= link_to 'Novo Cliente', new_client_path, class: 'btn btn-primary' %>
-  <%= link_to 'Upload CSV', upload_csv_clients_path, class: 'btn btn-success' %>
+<div>
+  <%= link_to 'Novo Cliente', new_client_path %>
+  <%= link_to 'Upload CSV', upload_csv_clients_path %>
 </div>
 
-<%= form_with url: clients_path, method: :get, class: 'form-inline' do |f| %>
-  <%= f.text_field :search, placeholder: 'Buscar por nome, CPF ou telefone', class: 'form-control' %>
-  <%= f.submit 'Buscar', class: 'btn btn-primary' %>
+<%= form_with url: clients_path, method: :get do |f| %>
+  <%= f.text_field :search, placeholder: 'Buscar por nome, CPF ou telefone' %>
+  <%= f.submit 'Buscar' %>
 <% end %>
 
-<table class="table">
+<table>
   <thead>
     <tr>
       <th>
-        <%= link_to clients_path(sort: 'name', direction: (@sort_column == 'name' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]), class: 'sortable-header' do %>
+        <%= link_to clients_path(sort: 'name', direction: (@sort_column == 'name' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]) do %>
           Nome
           <% if @sort_column == 'name' %>
-            <span class="sort-indicator">
+            <span>
               <%= @sort_direction == 'asc' ? '↑' : '↓' %>
             </span>
           <% end %>
@@ -26,10 +26,10 @@
       <th>Endereço</th>
       <th>Cidade</th>
       <th>
-        <%= link_to clients_path(sort: 'state', direction: (@sort_column == 'state' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]), class: 'sortable-header' do %>
+        <%= link_to clients_path(sort: 'state', direction: (@sort_column == 'state' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]) do %>
           Estado
           <% if @sort_column == 'state' %>
-            <span class="sort-indicator">
+            <span>
               <%= @sort_direction == 'asc' ? '↑' : '↓' %>
             </span>
           <% end %>
@@ -39,10 +39,10 @@
       <th>Telefone</th>
       <th>CPF</th>
       <th>
-        <%= link_to clients_path(sort: 'created_at', direction: (@sort_column == 'created_at' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]), class: 'sortable-header' do %>
+        <%= link_to clients_path(sort: 'created_at', direction: (@sort_column == 'created_at' && @sort_direction == 'asc') ? 'desc' : 'asc', search: params[:search]) do %>
           Data de Cadastro
           <% if @sort_column == 'created_at' %>
-            <span class="sort-indicator">
+            <span>
               <%= @sort_direction == 'asc' ? '↑' : '↓' %>
             </span>
           <% end %>
@@ -63,10 +63,10 @@
         <td><%= client.formatted_phone %></td>
         <td><%= client.formatted_cpf %></td>
         <td><%= client.created_at.strftime('%d/%m/%Y') %></td>
-        <td><%= link_to 'Ver', client, class: 'btn btn-info btn-sm' %></td>
-        <td><%= link_to 'Editar', edit_client_path(client), class: 'btn btn-warning btn-sm' %></td>
+        <td><%= link_to 'Ver', client %></td>
+        <td><%= link_to 'Editar', edit_client_path(client) %></td>
         <td>
-          <%= link_to 'Excluir', client, data: { turbo_method: :delete, turbo_confirm: 'Tem certeza?' }, class: 'btn btn-danger btn-sm' %>
+          <%= link_to 'Excluir', client, data: { turbo_method: :delete, turbo_confirm: 'Tem certeza?' } %>
         </td>
       </tr>
     <% end %>
@@ -74,20 +74,20 @@
 </table>
 
 <% if @total_pages > 1 %>
-  <div class="pagination">
-    <div class="pagination-info">
+  <div>
+    <div>
       <span>Mostrando <%= (@current_page - 1) * @per_page + 1 %> a <%= [@current_page * @per_page, @total_count].min %> de <%= @total_count %> clientes</span>
     </div>
     
     <nav aria-label="Navegação de páginas">
-      <ul class="pagination">
+      <ul>
         <% if @has_previous %>
-          <li class="page-item">
-            <%= link_to "Anterior", clients_path(page: @current_page - 1, search: params[:search], sort: @sort_column, direction: @sort_direction), class: "page-link" %>
+          <li>
+            <%= link_to "Anterior", clients_path(page: @current_page - 1, search: params[:search], sort: @sort_column, direction: @sort_direction) %>
           </li>
         <% else %>
-          <li class="page-item disabled">
-            <span class="page-link">Anterior</span>
+          <li>
+            <span>Anterior</span>
           </li>
         <% end %>
 
@@ -95,46 +95,46 @@
         <% end_page = [@current_page + 2, @total_pages].min %>
         
         <% if start_page > 1 %>
-          <li class="page-item">
-            <%= link_to "1", clients_path(page: 1, search: params[:search], sort: @sort_column, direction: @sort_direction), class: "page-link" %>
+          <li>
+            <%= link_to "1", clients_path(page: 1, search: params[:search], sort: @sort_column, direction: @sort_direction) %>
           </li>
           <% if start_page > 2 %>
-            <li class="page-item disabled">
-              <span class="page-link">...</span>
+            <li>
+              <span>...</span>
             </li>
           <% end %>
         <% end %>
 
         <% (start_page..end_page).each do |page| %>
           <% if page == @current_page %>
-            <li class="page-item active">
-              <span class="page-link"><%= page %></span>
+            <li>
+              <span><%= page %></span>
             </li>
           <% else %>
-            <li class="page-item">
-              <%= link_to page, clients_path(page: page, search: params[:search], sort: @sort_column, direction: @sort_direction), class: "page-link" %>
+            <li>
+              <%= link_to page, clients_path(page: page, search: params[:search], sort: @sort_column, direction: @sort_direction) %>
             </li>
           <% end %>
         <% end %>
 
         <% if end_page < @total_pages %>
           <% if end_page < @total_pages - 1 %>
-            <li class="page-item disabled">
-              <span class="page-link">...</span>
+            <li>
+              <span>...</span>
             </li>
           <% end %>
-          <li class="page-item">
-            <%= link_to @total_pages, clients_path(page: @total_pages, search: params[:search], sort: @sort_column, direction: @sort_direction), class: "page-link" %>
+          <li>
+            <%= link_to @total_pages, clients_path(page: @total_pages, search: params[:search], sort: @sort_column, direction: @sort_direction) %>
           </li>
         <% end %>
 
         <% if @has_next %>
-          <li class="page-item">
-            <%= link_to "Próximo", clients_path(page: @current_page + 1, search: params[:search], sort: @sort_column, direction: @sort_direction), class: "page-link" %>
+          <li>
+            <%= link_to "Próximo", clients_path(page: @current_page + 1, search: params[:search], sort: @sort_column, direction: @sort_direction) %>
           </li>
         <% else %>
-          <li class="page-item disabled">
-            <span class="page-link">Próximo</span>
+          <li>
+            <span>Próximo</span>
           </li>
         <% end %>
       </ul>

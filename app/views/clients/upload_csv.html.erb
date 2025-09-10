@@ -1,12 +1,12 @@
 <h1>Upload CSV de Clientes</h1>
 
 <%= form_with url: import_csv_clients_path, method: :post, multipart: true, local: true do |form| %>
-  <div class="field">
+  <div>
     <%= form.label :csv_file, "Arquivo CSV" %>
     <%= form.file_field :csv_file, accept: ".csv", required: true %>
   </div>
 
-  <div class="field">
+  <div>
     <p><strong>Formato esperado do CSV:</strong></p>
     <p>O arquivo deve conter as seguintes colunas (na primeira linha):</p>
     <ul>
@@ -21,13 +21,13 @@
     <p><em>Também aceita headers em inglês: name, address, city, state, cep, phone, cpf</em></p>
   </div>
 
-  <div class="actions">
-    <%= form.submit "Importar CSV", class: "btn btn-primary" %>
-    <%= link_to "Voltar", clients_path, class: "btn btn-secondary" %>
+  <div>
+    <%= form.submit "Importar CSV"%>
+    <%= link_to "Voltar", clients_path %>
   </div>
 <% end %>
 
-<div class="mt-4">
+<div>
   <h3>Exemplo de arquivo CSV:</h3>
   <pre><code>Nome,Endereço,Cidade,Estado,CEP,Telefone,CPF
 João Silva,Rua das Flores 123,São Paulo,SP,01234-567,(11) 98765-4321,12345678901
