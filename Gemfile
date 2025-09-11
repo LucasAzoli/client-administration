@@ -57,9 +57,9 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
-  gem "factory_bot_rails"
-  gem "rspec-rails"
-  gem "faker"
+  gem 'factory_bot_rails'
+  gem 'rspec-rails'
+  gem 'faker'
 end
 
 group :development do
@@ -71,7 +71,7 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
-  gem "shoulda-matchers"
+  gem 'shoulda-matchers'
 end
 
 gem "tailwindcss-rails", "~> 4.3"
