@@ -16,7 +16,7 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   mount ActionCable.server => "/cable"
-  
+
   # Clients routes
   resources :clients do
     collection do
@@ -25,7 +25,7 @@ Rails.application.routes.draw do
     end
   end
 
-  get '/dashboard', to: 'dashboard#index'
+  get "/dashboard", to: "dashboard#index"
 
-  root 'dashboard#index'
+  root "dashboard#index"
 end

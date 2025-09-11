@@ -57,8 +57,8 @@ RSpec.describe Commitment, type: :model do
     let!(:existing_commitment) { create(:commitment, start_time: base_time, end_time: base_time + 1.hour) }
 
     it 'prevents overlapping commitments' do
-      overlapping_commitment = build(:commitment, 
-        start_time: base_time + 30.minutes, 
+      overlapping_commitment = build(:commitment,
+        start_time: base_time + 30.minutes,
         end_time: base_time + 1.5.hours
       )
       expect(overlapping_commitment).not_to be_valid
@@ -114,7 +114,7 @@ RSpec.describe Commitment, type: :model do
       it 'finds commitments in the specified time range' do
         start_range = Date.current.beginning_of_day
         end_range = Date.current.end_of_day
-        
+
         commitments = Commitment.in_time_range(start_range, end_range)
         expect(commitments).to include(today_commitment)
         expect(commitments).not_to include(past_commitment)

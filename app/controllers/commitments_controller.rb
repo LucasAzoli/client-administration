@@ -1,5 +1,5 @@
 class CommitmentsController < ApplicationController
-  before_action :set_commitment, only: [:show, :edit, :update, :destroy]
+  before_action :set_commitment, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @commitments = Commitment.ordered_by_start_time
@@ -20,7 +20,7 @@ class CommitmentsController < ApplicationController
     @commitment = Commitment.new(commitment_params)
 
     if @commitment.save
-      redirect_to @commitment, notice: 'Compromisso criado com sucesso!'
+      redirect_to @commitment, notice: "Compromisso criado com sucesso!"
     else
       render :new, status: :unprocessable_entity
     end
@@ -31,7 +31,7 @@ class CommitmentsController < ApplicationController
 
   def update
     if @commitment.update(commitment_params)
-      redirect_to @commitment, notice: 'Compromisso atualizado com sucesso!'
+      redirect_to @commitment, notice: "Compromisso atualizado com sucesso!"
     else
       render :edit, status: :unprocessable_entity
     end
@@ -39,7 +39,7 @@ class CommitmentsController < ApplicationController
 
   def destroy
     @commitment.destroy
-    redirect_to commitments_url, notice: 'Compromisso removido com sucesso!'
+    redirect_to commitments_url, notice: "Compromisso removido com sucesso!"
   end
 
   private

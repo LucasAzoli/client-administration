@@ -214,7 +214,7 @@ RSpec.describe ClientsController, type: :controller do
     end
 
     let(:csv_file) do
-      file = Tempfile.new(['test', '.csv'])
+      file = Tempfile.new([ 'test', '.csv' ])
       file.write(csv_content)
       file.rewind
       file
@@ -249,7 +249,7 @@ RSpec.describe ClientsController, type: :controller do
 
     context 'with invalid file type' do
       let(:text_file) do
-        file = Tempfile.new(['test', '.txt'])
+        file = Tempfile.new([ 'test', '.txt' ])
         file.write('This is not a CSV file')
         file.rewind
         file

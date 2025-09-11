@@ -3,7 +3,7 @@ class Commitment < ApplicationRecord
   validates :start_time, presence: true
   validates :end_time, presence: true
   validate :end_time_after_start_time
-  validate :no_time_conflicts, on: [:create, :update]
+  validate :no_time_conflicts, on: [ :create, :update ]
 
   scope :in_time_range, ->(start_time, end_time) {
     where(
@@ -31,7 +31,7 @@ class Commitment < ApplicationRecord
 
   def conflicts_with?(other_commitment)
     return false if other_commitment.nil? || (persisted? && other_commitment.persisted? && other_commitment.id == id)
-    
+
     start_time < other_commitment.end_time && end_time > other_commitment.start_time
   end
 
@@ -39,7 +39,7 @@ class Commitment < ApplicationRecord
 
   def end_time_after_start_time
     return unless start_time && end_time
-    
+
     if end_time <= start_time
       errors.add(:end_time, "deve ser posterior à data de início")
     end

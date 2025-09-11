@@ -10,6 +10,6 @@ class CreateCommitments < ActiveRecord::Migration[8.0]
 
     add_index :commitments, :start_time
     add_index :commitments, :end_time
-    add_index :commitments, [:start_time, :end_time]
+    add_index :commitments, [ :start_time, :end_time ]
   end
 end

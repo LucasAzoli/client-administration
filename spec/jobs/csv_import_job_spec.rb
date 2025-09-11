@@ -10,7 +10,7 @@ RSpec.describe CsvImportJob, type: :job do
   end
 
   let(:temp_file) do
-    file = Tempfile.new(['test', '.csv'])
+    file = Tempfile.new([ 'test', '.csv' ])
     file.write(csv_content)
     file.rewind
     file
@@ -30,7 +30,7 @@ RSpec.describe CsvImportJob, type: :job do
 
     it 'creates clients with correct attributes' do
       CsvImportJob.perform_now(temp_file.path)
-      
+
       joao = Client.find_by(name: 'João Silva')
       expect(joao).to be_present
       expect(joao.address).to eq('Rua das Flores 123')
@@ -56,7 +56,7 @@ RSpec.describe CsvImportJob, type: :job do
         Invalid Client,,,SP,invalid_cep,invalid_phone,invalid_cpf
       CSV
 
-      invalid_file = Tempfile.new(['invalid', '.csv'])
+      invalid_file = Tempfile.new([ 'invalid', '.csv' ])
       invalid_file.write(invalid_csv)
       invalid_file.rewind
 

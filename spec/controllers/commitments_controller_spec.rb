@@ -12,7 +12,7 @@ RSpec.describe CommitmentsController, type: :controller do
     it 'loads all commitments' do
       commitment1 = create(:commitment, :today)
       commitment2 = create(:commitment, :tomorrow)
-      
+
       get :index
       expect(response).to have_http_status(:ok)
       expect(response).to be_successful
@@ -21,7 +21,7 @@ RSpec.describe CommitmentsController, type: :controller do
     it 'organizes commitments by date' do
       today_commitment = create(:commitment, :today)
       tomorrow_commitment = create(:commitment, :tomorrow)
-      
+
       get :index
       expect(response).to have_http_status(:ok)
       expect(response).to be_successful
@@ -52,14 +52,14 @@ RSpec.describe CommitmentsController, type: :controller do
     it 'loads the new commitment form' do
       get :new
       expect(response).to have_http_status(:ok)
-      
+
       expect(response).to be_successful
     end
 
     it 'sets default start and end times' do
       get :new
       expect(response).to have_http_status(:ok)
-      
+
       expect(response).to be_successful
     end
   end
@@ -153,7 +153,7 @@ RSpec.describe CommitmentsController, type: :controller do
     it 'loads the edit form' do
       get :edit, params: { id: commitment.id }
       expect(response).to have_http_status(:ok)
-      
+
       expect(response).to be_successful
     end
   end

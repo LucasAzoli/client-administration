@@ -25,7 +25,7 @@ RSpec.describe DashboardController, type: :request do
 
     it "shows login button when user is not authenticated" do
       get "/"
-      
+
       expect(response.body).to include("Login")
       expect(response.body).not_to include("Logout")
     end
@@ -33,11 +33,11 @@ RSpec.describe DashboardController, type: :request do
     it "shows logout button when user is authenticated" do
       user = create(:user)
       session = user.sessions.create!(user_agent: "RSpec", ip_address: "127.0.0.1")
-      
+
       verifier = Rails.application.message_verifier("signed cookie")
       signed_value = verifier.generate(session.id)
       get "/", headers: { "Cookie" => "session_id=#{signed_value}" }
-      
+
       expect(response.body).to include("Sair")
       expect(response.body).not_to include("Login")
     end
