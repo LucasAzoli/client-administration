@@ -1,0 +1,62 @@
+<div class="max-w-6xl mx-auto p-6 space-y-6">
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <h1 class="text-2xl font-semibold text-gray-800"><%= @commitment.name %></h1>
+    <div class="flex space-x-2">
+      <%= link_to "Editar", edit_commitment_path(@commitment), 
+            class: "px-4 py-2 text-sm border border-blue-500 text-blue-500 rounded-md hover:bg-blue-50 transition" %>
+      <%= link_to "Excluir", @commitment, method: :delete, 
+            data: { confirm: "Tem certeza que deseja excluir este compromisso?" }, 
+            class: "px-4 py-2 text-sm border border-red-500 text-red-500 rounded-md hover:bg-red-50 transition" %>
+      <%= link_to "Voltar", commitments_path, 
+            class: "px-4 py-2 text-sm border border-gray-300 text-gray-700 rounded-md hover:bg-gray-100 transition" %>
+    </div>
+  </div>
+
+  <div class="">
+    <div class="lg:col-span-2 bg-white shadow rounded-lg">
+      <div class="px-6 py-4 border-b border-gray-200">
+        <h5 class="text-lg font-semibold text-gray-800">Detalhes do Compromisso</h5>
+      </div>
+      <div class="p-6 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <h6 class="font-medium text-gray-700">Data de Início</h6>
+            <p class="text-gray-500"><%= @commitment.start_time.strftime('%d/%m/%Y às %H:%M') %></p>
+          </div>
+          <div>
+            <h6 class="font-medium text-gray-700">Data de Fim</h6>
+            <p class="text-gray-500"><%= @commitment.end_time.strftime('%d/%m/%Y às %H:%M') %></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <h6 class="font-medium text-gray-700">Duração</h6>
+            <p class="text-gray-500"><%= @commitment.duration_formatted %></p>
+          </div>
+          <div>
+            <h6 class="font-medium text-gray-700">Status</h6>
+            <% if @commitment.start_time > Time.current %>
+              <span class="inline-block px-3 py-1 text-xs font-semibold bg-blue-100 text-blue-800 rounded">Agendado</span>
+            <% elsif @commitment.end_time < Time.current %>
+              <span class="inline-block px-3 py-1 text-xs font-semibold bg-gray-200 text-gray-800 rounded">Finalizado</span>
+            <% else %>
+              <span class="inline-block px-3 py-1 text-xs font-semibold bg-yellow-100 text-yellow-800 rounded">Em Andamento</span>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <h6 class="font-medium text-gray-700">Criado em</h6>
+            <p class="text-gray-500"><%= @commitment.created_at.strftime('%d/%m/%Y às %H:%M') %></p>
+          </div>
+          <div>
+            <h6 class="font-medium text-gray-700">Última atualização</h6>
+            <p class="text-gray-500"><%= @commitment.updated_at.strftime('%d/%m/%Y às %H:%M') %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

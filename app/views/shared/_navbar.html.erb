@@ -10,6 +10,7 @@
         <% if Current.user %>
           <%= link_to "Clientes", clients_path, class: "text-gray-700 hover:text-blue-500 transition" %>
           <%= link_to "Dashboard", dashboard_path, class: "text-gray-700 hover:text-blue-500 transition" %>
+          <%= link_to "Compromissos", commitments_path, class: "text-gray-700 hover:text-blue-500 transition" %>
 
           <%= button_to "Sair", session_path, method: :delete, class: "px-3 py-1 bg-red-500 text-white rounded-lg hover:bg-red-600 transition" %>
         <% else %>
