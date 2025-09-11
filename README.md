@@ -2,26 +2,31 @@
 
 ## Como Rodar Localmente
 
-1. Instale dependências:
+- Instale dependências:
 
 ```bash
 bundle install
 yarn install
 ```
 
-2. Crie o banco e rode migrate
+- Crie o banco e rode migrate
 
 ```bash
 bin/rails db:create db:migrate
 ```
 
-2.1 Rode as fixture para ter dois usuarios (opcional)
+- Rode as fixture para ter dois usuarios (opcional)
 
 ```bash
 bundle exec rails db:fixtures:load
 ```
 
-3. Inicie o Projeto
+| Email           | Senha          |
+|----------------|-----------------|
+| um@example.com  | password |
+| dois@example.com  | password |
+
+- Inicie o Projeto
 
 ```bash
 bin/dev
