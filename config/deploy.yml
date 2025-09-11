@@ -1,5 +1,5 @@
 service: tech_challenge
-image: lucas/tech_challenge
+image: lucasazoli21/tech_challenge
 
 servers:
   web:
@@ -9,7 +9,7 @@ ssh:
   user: root
 
 proxy:
-  ssl: true
+  ssl: false
 
 registry:
   username: lucasazoli21
