@@ -11,15 +11,15 @@ RSpec.describe DashboardController, type: :request do
 
       expect(response).to have_http_status(:ok)
 
-      expect(response.body).to include("Clients public dashboard")
-      expect(response.body).to include("Total registered clients")
+      expect(response.body).to include("Clients Public Dashboard")
+      expect(response.body).to include("Total Registered Clients")
       expect(response.body).to include("3")
     end
 
     it "handles empty database" do
       get "/"
 
-      expect(response.body).to include("Total registered clients")
+      expect(response.body).to include("Total Registered Clients")
       expect(response.body).to include("0")
     end
 
@@ -38,7 +38,7 @@ RSpec.describe DashboardController, type: :request do
       signed_value = verifier.generate(session.id)
       get "/", headers: { "Cookie" => "session_id=#{signed_value}" }
       
-      expect(response.body).to include("Logout")
+      expect(response.body).to include("Sair")
       expect(response.body).not_to include("Login")
     end
   end
