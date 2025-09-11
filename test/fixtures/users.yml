@@ -1,9 +1,7 @@
-<% password_digest = BCrypt::Password.create("password") %>
-
 um:
   email_address: um@example.com
-  password_digest: <%= password_digest %>
+  password_digest: $2a$12$isPNh5jcEZ.KqLnhCxNmjef//s.NKoXuebqAQPU8Q5XstsChd57R2
 
 dois:
   email_address: dois@example.com
-  password_digest: <%= password_digest %>
+  password_digest: $2a$12$isPNh5jcEZ.KqLnhCxNmjef//s.NKoXuebqAQPU8Q5XstsChd57R2
