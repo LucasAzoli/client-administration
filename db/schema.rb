@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_10_021433) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_11_001848) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -25,6 +25,17 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_10_021433) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["cpf"], name: "index_clients_on_cpf"
+  end
+
+  create_table "commitments", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "start_time", null: false
+    t.datetime "end_time", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["end_time"], name: "index_commitments_on_end_time"
+    t.index ["start_time", "end_time"], name: "index_commitments_on_start_time_and_end_time"
+    t.index ["start_time"], name: "index_commitments_on_start_time"
   end
 
   create_table "sessions", force: :cascade do |t|
