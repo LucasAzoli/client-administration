@@ -34,9 +34,7 @@
                         class: "px-3 py-1 text-sm border border-blue-500 text-blue-500 rounded hover:bg-blue-50 transition" %>
                   <%= link_to "Editar", edit_commitment_path(commitment), 
                         class: "px-3 py-1 text-sm border border-gray-400 text-gray-600 rounded hover:bg-gray-100 transition" %>
-                  <%= link_to "Excluir", commitment, method: :delete, 
-                        data: { confirm: "Tem certeza que deseja excluir este compromisso?" }, 
-                        class: "px-3 py-1 text-sm border border-red-500 text-red-500 rounded hover:bg-red-50 transition" %>
+                  <%= link_to 'Excluir', commitment, data: { turbo_method: :delete, turbo_confirm: 'Tem certeza?' }, class: "px-3 py-1 text-sm border border-red-500 text-red-500 rounded hover:bg-red-50 transition" %>
                 </div>
               </div>
             <% end %>
@@ -66,9 +64,7 @@
                         class: "px-3 py-1 text-sm border border-blue-500 text-blue-500 rounded hover:bg-blue-50 transition" %>
                   <%= link_to "Editar", edit_commitment_path(commitment), 
                         class: "px-3 py-1 text-sm border border-gray-400 text-gray-600 rounded hover:bg-gray-100 transition" %>
-                  <%= link_to "Excluir", commitment, method: :delete, 
-                        data: { confirm: "Tem certeza que deseja excluir este compromisso?" }, 
-                        class: "px-3 py-1 text-sm border border-red-500 text-red-500 rounded hover:bg-red-50 transition" %>
+                  <%= link_to 'Excluir', commitment, data: { turbo_method: :delete, turbo_confirm: 'Tem certeza?' }, class: "px-3 py-1 text-sm border border-red-500 text-red-500 rounded hover:bg-red-50 transition" %>
                 </div>
               </div>
             <% end %>

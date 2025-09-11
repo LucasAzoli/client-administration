@@ -4,9 +4,7 @@
     <div class="flex space-x-2">
       <%= link_to "Editar", edit_commitment_path(@commitment), 
             class: "px-4 py-2 text-sm border border-blue-500 text-blue-500 rounded-md hover:bg-blue-50 transition" %>
-      <%= link_to "Excluir", @commitment, method: :delete, 
-            data: { confirm: "Tem certeza que deseja excluir este compromisso?" }, 
-            class: "px-4 py-2 text-sm border border-red-500 text-red-500 rounded-md hover:bg-red-50 transition" %>
+      <%= link_to 'Excluir', @commitment, data: { turbo_method: :delete, turbo_confirm: 'Tem certeza?' }, class: "px-4 py-2 text-sm border border-red-500 text-red-500 rounded-md hover:bg-red-50 transition" %>
       <%= link_to "Voltar", commitments_path, 
             class: "px-4 py-2 text-sm border border-gray-300 text-gray-700 rounded-md hover:bg-gray-100 transition" %>
     </div>
